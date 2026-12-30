@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-charcoal: #0d0e0f;
+  --color-obsidian: #080808;
+  --color-stone-light: #d6d4ce;
+  --color-bone: #f4f1ea;
+  --color-terracotta: #b84a39;
+  --color-moss: #6d7068;
+
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background-color: #0d0e0f;
+  color: #f4f1ea;
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.font-display {
+  font-family: var(--font-archivo), var(--font-inter), system-ui, sans-serif;
+}
+
+.font-serif-accent {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+/* Frosted architectural glass pills */
+.glass-pill-dark {
+  background: rgba(16, 17, 19, 0.56);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(244, 241, 234, 0.14);
+}
+
+.glass-pill-light {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(20, 20, 20, 0.12);
+}
+
+/* Hero "Scroll to Enter" animated hairline cue */
+@keyframes scrollLinePulse {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top center;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  60% {
+    transform: scaleY(1);
+    transform-origin: top center;
+    opacity: 1;
+  }
+  61% {
+    transform-origin: bottom center;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom center;
+    opacity: 0;
+  }
+}
+
+.scroll-line-pulse {
+  animation: scrollLinePulse 2.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Subtle Kodak/Kinfolk analog architectural film grain for dark surfaces */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.028;
+  pointer-events: none;
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes fadeInBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.drawer-backdrop-in {
+  animation: fadeInBackdrop 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.drawer-panel-in {
+  animation: drawerSlideIn 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-panel-in {
+  animation: modalPopIn 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
